@@ -1,6 +1,6 @@
 "BROKEN","EPIC","FAILED","FEATURE","PASSED","SKIPPED","STORY","UNKNOWN"
 "0","Ecommerce App","0","Cart","1","0","Cart page loads and displays correctly","0"
 "1","Ecommerce App","0","Cart","0","0","Cart item quantity counter displays correctly","0"
-"0","Ecommerce App","1","Cart","0","0","Removing items from the cart works correctly","0"
 "0","Ecommerce App","1","Cart","0","0","Adding items to the cart works correctly","0"
+"0","Ecommerce App","1","Cart","0","0","Removing items from the cart works correctly","0"
 "1","Ecommerce App","0","Cart","0","0","Cart total calculation is correct","0"
