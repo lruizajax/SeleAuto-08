@@ -8,6 +8,7 @@ import com.store.pages.ProductPage;
 import com.store.pages.RegisterPage;
 import com.store.pages.SecurityPage;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
@@ -19,6 +20,7 @@ import org.testng.annotations.Parameters;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.time.Duration;
 import java.util.Locale;
 
 /**
@@ -39,25 +41,11 @@ public class BaseTest {
     protected DBValidation dbValidation;
 
     @BeforeMethod(alwaysRun = true)
-    @Parameters("browser")
-    public void setup(@Optional("chrome") String browser) throws MalformedURLException {
-        URL gridUrl = new URL(Config.GRID_URL);
-
-        switch (browser.toLowerCase(Locale.ROOT)) {
-            case "chrome":
-                driver = new RemoteWebDriver(gridUrl, chromeOptions());
-                break;
-            case "edge":
-                driver = new RemoteWebDriver(gridUrl, edgeOptions());
-                break;
-            case "firefox":
-                driver = new RemoteWebDriver(gridUrl, firefoxOptions());
-                break;
-            default:
-                throw new IllegalArgumentException("Unsupported browser: " + browser
-                        + ". Use chrome, edge or firefox.");
-        }
-
+    public void setup(){
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new");
+        driver = new ChromeDriver(options);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
         driver.manage().window().maximize();
         driver.get(Config.APP_URL);
 
