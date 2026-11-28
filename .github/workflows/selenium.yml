@@ -29,7 +29,7 @@ jobs:
         with:
           path: ~/.m2
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-key: |
+          restore-keys: |
             ${{ runner.os }}-maven-
 
       - name: verify maven installation
@@ -46,7 +46,7 @@ jobs:
         run: allure --version
 
       - name: run testng tests
-        run: mvn clean verify -Dsurefire.suiteXmlFiles=testng_2.xml -DtestFailureIgnore=true
+        run: mvn clean verify -Dsurefire.suiteXmlFiles=testng_2.xml -Dmaven.test.failure.ignore=true
 
       - name: generate allure reports
         if: always()
