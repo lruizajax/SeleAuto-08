@@ -59,6 +59,7 @@ jobs:
           cp -r target/allure-report/* public/
 
       - name: deploy allure report to github pages
+        if: always()
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
