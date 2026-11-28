@@ -3,6 +3,9 @@ name: Selenium Tests Suite
 on:
     push:
       branches: ["master"]
+
+permissions: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -41,7 +44,25 @@ jobs:
       - name: verify allure installation
         run: allure --version
 
-      - name:  run testng tests
+      - name: run testng tests
         run: mvn clean verify -Dsurefire.suiteXmlFiles=testng_2.xml -DtestFailureIgnore=true
 
+      - name: generate allure reports
+        if: always()
+        run: allure generate target/allure-results --clean -o target/allure-report
 
+      - name: prepare allure reports for github pages
+        run: |
+          mkdir public
+          cp -r target/allure-report/* public/
+
+      - name: deploy allure report to github pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+
+      - name: show allure report url
+        run: |
+          echo " ## Allure reports " >> $GITHUB_STEP_SUMMARY
+          echo " [see report](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)" >> $GITHUB_STEP_SUMMARY
