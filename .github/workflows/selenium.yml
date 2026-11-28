@@ -53,6 +53,7 @@ jobs:
         run: allure generate target/allure-results --clean -o target/allure-report
 
       - name: prepare allure reports for github pages
+        if: always()
         run: |
           mkdir public
           cp -r target/allure-report/* public/
@@ -64,6 +65,7 @@ jobs:
           publish_dir: ./public
 
       - name: show allure report url
+        if: always()
         run: |
           echo " ## Allure reports " >> $GITHUB_STEP_SUMMARY
           echo " [see report](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)" >> $GITHUB_STEP_SUMMARY
