@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Ecommerce Suite" parallel="classes">
+
+    <listeners>
+        <listener class-name="com.store.listeners.TestListener"></listener>
+    </listeners>
+
+    <parameter name="browser" value="chrome"/>
+
+    <test name="Cart Page Test" thread-count="5">
+        <classes>
+            <class name="com.store.tests.CartTest"/>
+        </classes>
+    </test>
+
+</suite>

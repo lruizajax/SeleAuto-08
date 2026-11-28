@@ -1,0 +1,47 @@
+name: Selenium Tests Suite
+
+on:
+    push:
+      branches: ["master"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v5
+
+      - name: setup java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: verify java installation
+        run: java -version
+
+      - name: setup maven
+        uses: actions/cache@v5
+        with:
+          path: ~/.m2
+          key: ${{ runner.os }}-maven-${{ hasFiles('**/pom.xml') }}
+          restore-key: |
+            ${{ runner.os }}-maven-
+
+      - name: verify maven installation
+        run: mvn -version
+
+      - name: setup allure
+        run: |
+          ALLURE_VERSION=2.46.2
+          wget https://github.com/allure-framework/allure2/releases/download/${ALLURE_VERSION}/allure-${ALLURE_VERSION}.tgz
+          tar -zxvf allure-${ALLURE_VERSION}.tgz
+          echo "$PWD/allure-${ALLURE_VERSION}/bin" >> $GITHUB_PATH
+
+      - name: verify allure installation
+        run: allure --version
+
+      - name:  run testng tests
+        run: mvn clean verify -Dsurefire.suiteXmlFiles=testng_2.xml -DtestFailureIgnore=true
+
+

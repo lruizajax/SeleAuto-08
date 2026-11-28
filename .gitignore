@@ -1,0 +1,19 @@
+# Build output
+target/
+allure-results/
+allure-report/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+*.local.properties

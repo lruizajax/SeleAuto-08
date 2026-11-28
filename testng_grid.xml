@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Ecommerce Suite" parallel="classes">
+
+    <listeners>
+        <listener class-name="com.store.listeners.TestListener"/>
+    </listeners>
+
+    <test name="Chrome tests" thread-count="5">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.store.tests.CartTest"/>
+            <class name="com.store.tests.CheckoutTest"/>
+            <class name="com.store.tests.HomeTest"/>
+            <class name="com.store.tests.LoginTest"/>
+            <class name="com.store.tests.ProductTest"/>
+            <class name="com.store.tests.RegisterTest"/>
+            <class name="com.store.tests.SecurityTest"/>
+        </classes>
+    </test>
+
+    <test name="Chrome firefox" thread-count="5">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="com.store.tests.CartTest"/>
+            <class name="com.store.tests.CheckoutTest"/>
+            <class name="com.store.tests.HomeTest"/>
+            <class name="com.store.tests.LoginTest"/>
+            <class name="com.store.tests.ProductTest"/>
+            <class name="com.store.tests.RegisterTest"/>
+            <class name="com.store.tests.SecurityTest"/>
+        </classes>
+    </test>
+
+</suite>
