@@ -1,0 +1,6 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","403","verifyCartPageLoads","Ecommerce Suite","2026-11-28","passed","2026-11-28","com.store.tests.CartTest","Cart Page Test","com.store.tests.CartTest","verifyCartPageLoads"
+"","16192","verifyCartItemCounter","Ecommerce Suite","2026-11-28","broken","2026-11-28","com.store.tests.CartTest","Cart Page Test","com.store.tests.CartTest","verifyCartItemCounter"
+"","16169","verifyRemoveFromCart","Ecommerce Suite","2026-11-28","failed","2026-11-28","com.store.tests.CartTest","Cart Page Test","com.store.tests.CartTest","verifyRemoveFromCart"
+"","16207","verifyAddToCart","Ecommerce Suite","2026-11-28","failed","2026-11-28","com.store.tests.CartTest","Cart Page Test","com.store.tests.CartTest","verifyAddToCart"
+"","16180","verifyCartTotalCalculation","Ecommerce Suite","2026-11-28","broken","2026-11-28","com.store.tests.CartTest","Cart Page Test","com.store.tests.CartTest","verifyCartTotalCalculation"
