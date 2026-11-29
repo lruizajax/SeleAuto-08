@@ -1,0 +1,40 @@
+# Start the grid: docker compose -f docker-compose-v3.yml up -d
+# Stop it:       docker compose -f docker-compose-v3.yml down
+# Default tag matches <selenium.version> in pom.xml; override with SELENIUM_VERSION if needed.
+services:
+  chrome:
+    image: selenium/node-chrome:${SELENIUM_VERSION:-4.54.0}
+    platform: linux/amd64
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_NODE_MAX_SESSIONS=5
+
+  edge:
+    image: selenium/node-edge:${SELENIUM_VERSION:-4.54.0}
+    platform: linux/amd64
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_NODE_MAX_SESSIONS=5
+
+  firefox:
+    image: selenium/node-firefox:${SELENIUM_VERSION:-4.54.0}
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_NODE_MAX_SESSIONS=5
+
+  selenium-hub:
+    image: selenium/hub:${SELENIUM_VERSION:-4.54.0}
+    container_name: selenium-hub
+    ports:
+      - "4442:4442"
+      - "4443:4443"
+      - "4444:4444"
