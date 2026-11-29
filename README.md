@@ -1,4 +1,4 @@
-# SeleAuto-07 — Automated UI tests with Selenium
+# SeleAuto-08 — Automated UI tests with Selenium
 
 UI automation suite for [Demo Web Shop](https://demowebshop.tricentis.com) built with
 **Selenium WebDriver 4**, **TestNG** and **Allure Report 3**.
@@ -7,30 +7,27 @@ UI automation suite for [Demo Web Shop](https://demowebshop.tricentis.com) built
 
 ## Requirements
 
-- JDK **17** (the project compiles with `release 17`)
+- JDK **21** (the project compiles with `release 21`)
 - Maven 3.9+
-- Docker + Docker Compose (the tests use a remote Selenium Grid, not a local ChromeDriver)
+- A local Chrome, Edge or Firefox installation (Selenium Manager resolves the driver)
 - Optional: MySQL only if `AUTO_DB_VALIDATION=true`
 
 ## Quick start
 
 ```bash
-# 1. Start the grid (chrome, edge, firefox + hub on :4444)
-docker compose -f docker-compose-v3.yml up -d
-
-# 2. Run everything (default browser: chrome)
+# 1. Run everything (default browser: chrome)
 mvn clean test
 
-# 3. Run with a specific suite / browser / headless mode
-mvn clean test -DsuiteXmlFile=testng.xml -Dbrowser=firefox -Dheadless=true
+# 2. Run with a specific suite / browser / headless mode
+mvn clean test -Dsurefire.suiteXmlFiles=testng.xml -Dbrowser=firefox -Dheadless=true
 
-# 4. Generate and open the report
+# 3. Generate and open the report
 mvn allure:report
 mvn allure:serve
 ```
 
-`testng_grid.xml` runs the whole suite twice (chrome and firefox);
-`testng_2.xml` is a minimal cart-only suite used while debugging.
+`testng.xml` runs the full suite; `testng_2.xml` is a minimal cart-only suite used while debugging.
+The `browser` parameter declared in a TestNG suite takes precedence over `-Dbrowser` / `AUTO_BROWSER`.
 
 ---
 
@@ -42,8 +39,7 @@ value from, in order: **JVM system property → `AUTO_*` environment variable �
 | Property | Environment variable | Default | Purpose |
 |---|---|---|---|
 | `app.url` | `AUTO_APP_URL` | `https://demowebshop.tricentis.com` | Application under test |
-| `grid.url` | `AUTO_GRID_URL` | `http://localhost:4444/wd/hub` | Selenium Grid |
-| `browser` | `AUTO_BROWSER` | `chrome` | `chrome`, `edge` or `firefox` |
+| `browser` | `AUTO_BROWSER` | `chrome` | `chrome`, `edge` or `firefox` (installed locally) |
 | `headless` | `AUTO_HEADLESS` | `false` | Headless mode for CI |
 | `timeout.seconds` | `AUTO_TIMEOUT_SECONDS` | `15` | Explicit wait timeout |
 | `retry.count` | `AUTO_RETRY_COUNT` | `2` | Extra attempts per failed test |
@@ -75,14 +71,17 @@ src/test/java/com/store/
 src/test/resources/
 ├── allure.properties
 └── users.csv                              # email,password,expected
-.github/workflows/test.yml                 # CI matrix: chrome + firefox
-docker-compose-v3.yml                      # Selenium Grid
+testng.xml                                 # full suite (default)
+testng_2.xml                               # cart-only debugging suite
+.github/workflows/selenium.yml             # GitHub Actions
 ```
 
 ### Design rules
 
-- `BaseTest` owns the WebDriver and creates **one session per test method**; every test
-  class extends it. Page Objects do **not** extend `BaseTest` and hold no duplicate driver.
+- `BaseTest` owns the WebDriver and creates **one local browser session per test method**;
+  every test class extends it. Page Objects do **not** extend `BaseTest` and hold no duplicate driver.
+- There is no remote Grid: Chrome, Edge and Firefox are launched locally and Selenium Manager
+  resolves the driver binary. Headless mode is controlled by `AUTO_HEADLESS` / `-Dheadless`.
 - `BasePage` uses only `WebDriverWait` (no implicit waits) and exposes `find`, `visible`,
   `click`, `type`, `submit`, `text`, `isDisplayedElement`.
 - All page actions are annotated with `@Step`, so the Allure report reads like a manual test.
@@ -120,8 +119,8 @@ screenshot and the page source. Results are written to `target/allure-results`
 (see `allure.properties`) and `mvn allure:report` renders them under
 `target/site/allure-maven-plugin`.
 
-The GitHub Actions workflow starts the grid, runs the suite in headless mode for chrome and
-firefox, generates the Allure report and uploads results + report as artifacts.
+The GitHub Actions workflow runs the configured TestNG suite in a local headless Chrome,
+generates the Allure report and publishes it to GitHub Pages.
 
 ---
 
@@ -130,7 +129,7 @@ firefox, generates the Allure report and uploads results + report as artifacts.
 ```bash
 mvn clean test -Dtest=HomeTest
 mvn clean test -Dtest=HomeTest#verifyMainLogo
-mvn clean test -DsuiteXmlFile=testng_grid.xml
-mvn clean test -Dbrowser=edge -Dheadless=true
+mvn clean test -Dsurefire.suiteXmlFiles=testng.xml -Dbrowser=edge -Dheadless=true
+mvn clean test -Dsurefire.suiteXmlFiles=testng_2.xml
 mvn clean test -Ddb.validation=true -Ddb.password=...
 ```

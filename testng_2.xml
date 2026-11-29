@@ -2,10 +2,6 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="Ecommerce Suite" parallel="classes">
 
-    <listeners>
-        <listener class-name="com.store.listeners.TestListener"></listener>
-    </listeners>
-
     <parameter name="browser" value="chrome"/>
 
     <test name="Cart Page Test" thread-count="5">

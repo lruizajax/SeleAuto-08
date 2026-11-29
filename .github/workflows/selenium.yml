@@ -46,7 +46,8 @@ jobs:
         run: allure --version
 
       - name: run testng tests
-        run: mvn clean verify -Dsurefire.suiteXmlFiles=testng_2.xml -Dmaven.test.failure.ignore=true
+        id: tests
+        run: mvn clean verify -Dsurefire.suiteXmlFiles=testng_2.xml -Dheadless=true
 
       - name: generate allure reports
         if: always()
@@ -69,4 +70,5 @@ jobs:
         if: always()
         run: |
           echo " ## Allure reports " >> $GITHUB_STEP_SUMMARY
+          echo " Tests result: ${{ steps.tests.outcome }}" >> $GITHUB_STEP_SUMMARY
           echo " [see report](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)" >> $GITHUB_STEP_SUMMARY

@@ -18,10 +18,9 @@ public final class Config {
     }
 
     public static final String APP_URL = get("app.url", "https://demowebshop.tricentis.com");
-    public static final String GRID_URL = get("grid.url", "http://localhost:4444/wd/hub");
     public static final String BROWSER = get("browser", "chrome");
     public static final boolean HEADLESS = Boolean.parseBoolean(get("headless", "false"));
-    public static final int TIME_OUT = getInt("timeout.seconds", 30);
+    public static final int TIME_OUT = getInt("timeout.seconds", 15);
     public static final int RETRY_COUNT = getInt("retry.count", 2);
     public static final String USERS_FILE = get("users.file", "users.csv");
 
