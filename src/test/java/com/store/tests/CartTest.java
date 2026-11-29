@@ -3,7 +3,6 @@ package com.store.tests;
 import com.store.pages.CartPage;
 import com.store.utils.BaseTest;
 import com.store.utils.TestFlows;
-import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Owner;

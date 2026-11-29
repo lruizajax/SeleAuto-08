@@ -13,7 +13,6 @@ public class HomePage extends BasePage {
     private static final By INPUT_SEARCH = By.id("small-searchterms");
     private static final By LINK_REGISTER = By.linkText("Register");
     private static final By LINK_LOGIN = By.linkText("Log in");
-    private static final By LINK_LOGOUT = By.linkText("Log out");
     private static final By FOOTER = By.className("footer");
     private static final By PRODUCT_GRID = By.cssSelector(".product-grid");
 
@@ -37,12 +36,6 @@ public class HomePage extends BasePage {
     @Step("Verify the search input is displayed and enabled")
     public boolean verifyInputSearchIsDisplayed() {
         return isDisplayedElement(INPUT_SEARCH) && find(INPUT_SEARCH).isEnabled();
-    }
-
-    @Step("Search for: {query}")
-    public void search(String query) {
-        type(INPUT_SEARCH, query);
-        submit(INPUT_SEARCH);
     }
 
     @Step("Click the Register link")
@@ -72,17 +65,6 @@ public class HomePage extends BasePage {
             allDisplayed &= isDisplayedElement(menuLocator(category));
         }
         return allDisplayed;
-    }
-
-    @Step("Open the category: {category}")
-    public void openCategory(MenuCategory category) {
-        click(menuLocator(category));
-        visible(By.tagName("h1"));
-    }
-
-    @Step("Verify the user is logged in")
-    public boolean isUserLoggedIn() {
-        return isDisplayedElement(LINK_LOGOUT);
     }
 
     public String getTitle() {

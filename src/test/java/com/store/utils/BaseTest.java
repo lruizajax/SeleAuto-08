@@ -7,23 +7,24 @@ import com.store.pages.LoginPage;
 import com.store.pages.ProductPage;
 import com.store.pages.RegisterPage;
 import com.store.pages.SecurityPage;
+import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.Locale;
 
 /**
- * Common fixture for all test classes: creates one local browser session per
- * test method and initializes the page objects used by the tests.
+ * Common fixture for all test classes: creates one remote session per test method
+ * on the Selenium Grid and initializes the page objects used by the tests.
  */
 public class BaseTest {
 
@@ -40,9 +41,9 @@ public class BaseTest {
 
     @BeforeMethod(alwaysRun = true)
     @Parameters("browser")
-    public void setup(@Optional("") String browser) {
+    public void setup(@Optional("") String browser) throws MalformedURLException {
         String selected = browser == null || browser.isBlank() ? Config.BROWSER : browser;
-        driver = createLocalDriver(selected);
+        driver = new RemoteWebDriver(new URL(Config.GRID_URL), optionsFor(selected));
         driver.manage().window().maximize();
         driver.get(Config.APP_URL);
 
@@ -69,11 +70,11 @@ public class BaseTest {
         return driver;
     }
 
-    private static WebDriver createLocalDriver(String browser) {
+    private static Capabilities optionsFor(String browser) {
         return switch (browser.trim().toLowerCase(Locale.ROOT)) {
-            case "chrome" -> new ChromeDriver(chromeOptions());
-            case "edge" -> new EdgeDriver(edgeOptions());
-            case "firefox" -> new FirefoxDriver(firefoxOptions());
+            case "chrome" -> chromeOptions();
+            case "edge" -> edgeOptions();
+            case "firefox" -> firefoxOptions();
             default -> throw new IllegalArgumentException(
                     "Unsupported browser: " + browser + ". Use chrome, edge or firefox.");
         };

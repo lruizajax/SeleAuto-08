@@ -1,6 +1,5 @@
 package com.store.pages;
 
-import com.store.utils.Config;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -18,11 +17,6 @@ public class LoginPage extends BasePage {
 
     public LoginPage(WebDriver driver) {
         super(driver);
-    }
-
-    @Step("Fill the login form with the configured credentials")
-    public void fillOutForm() {
-        fillOutFormWithDataProvider(Config.LOGIN_EMAIL, Config.LOGIN_PASSWORD);
     }
 
     @Step("Fill the login form with email: {email}")

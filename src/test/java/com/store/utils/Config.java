@@ -18,6 +18,7 @@ public final class Config {
     }
 
     public static final String APP_URL = get("app.url", "https://demowebshop.tricentis.com");
+    public static final String GRID_URL = get("grid.url", "http://localhost:4444/wd/hub");
     public static final String BROWSER = get("browser", "chrome");
     public static final boolean HEADLESS = Boolean.parseBoolean(get("headless", "false"));
     public static final int TIME_OUT = getInt("timeout.seconds", 15);
@@ -28,9 +29,6 @@ public final class Config {
     public static final String DB_USER = get("db.user", "root");
     public static final String DB_PASSWORD = get("db.password", "");
     public static final boolean DB_VALIDATION = Boolean.parseBoolean(get("db.validation", "false"));
-
-    public static final String LOGIN_EMAIL = get("login.email", "");
-    public static final String LOGIN_PASSWORD = get("login.password", "");
 
     public static String get(String key, String defaultValue) {
         String value = System.getProperty(key);

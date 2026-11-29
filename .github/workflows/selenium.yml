@@ -1,4 +1,4 @@
-name: Selenium Tests Suite
+name: Selenium Tests Suite with Selenium Grid
 
 on:
     push:
@@ -10,7 +10,6 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
       - name: checkout code
         uses: actions/checkout@v5
@@ -45,9 +44,23 @@ jobs:
       - name: verify allure installation
         run: allure --version
 
+      - name: start selenium grid
+        run: |
+          docker compose -f docker-compose-v3.yml up -d
+          for i in $(seq 1 45); do
+            if curl -fsS http://localhost:4444/status | grep -Eq '"ready"[[:space:]]*:[[:space:]]*true'; then
+              echo "Selenium Grid is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Selenium Grid did not become ready in time"
+          docker compose -f docker-compose-v3.yml logs
+          exit 1
+
       - name: run testng tests
         id: tests
-        run: mvn clean verify -Dsurefire.suiteXmlFiles=testng_2.xml -Dheadless=true
+        run: mvn clean verify -Dsurefire.suiteXmlFiles=testng_grid.xml -Dheadless=true -Dgrid.url=http://localhost:4444/wd/hub
 
       - name: generate allure reports
         if: always()
@@ -56,7 +69,7 @@ jobs:
       - name: prepare allure reports for github pages
         if: always()
         run: |
-          mkdir public
+          mkdir -p public
           cp -r target/allure-report/* public/
 
       - name: deploy allure report to github pages
@@ -72,3 +85,7 @@ jobs:
           echo " ## Allure reports " >> $GITHUB_STEP_SUMMARY
           echo " Tests result: ${{ steps.tests.outcome }}" >> $GITHUB_STEP_SUMMARY
           echo " [see report](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)" >> $GITHUB_STEP_SUMMARY
+
+      - name: stop selenium grid
+        if: always()
+        run: docker compose -f docker-compose-v3.yml down
